@@ -240,7 +240,7 @@ def _call_idm_vton(person_path: Path, garment_path: Path) -> str:
     If the Space changes its schema, inspect its 'Use via API' page and
     update PRIMARY_API / this adapter accordingly.
     """
-    client = Client(PRIMARY_SPACE, token=HF_TOKEN or None, verbose=False)
+    client = Client(PRIMARY_SPACE, hf_token=HF_TOKEN or None, verbose=False)
     person = handle_file(str(person_path))
     garment = handle_file(str(garment_path))
     result = client.predict(
@@ -265,7 +265,7 @@ def _call_catvton(person_path: Path, garment_path: Path) -> str:
     human-image / garment-image / category / inference-settings interface.
     Verify FALLBACK_API and argument order using the Space's 'Use via API' page.
     """
-    client = Client(FALLBACK_SPACE, token=HF_TOKEN or None, verbose=False)
+    client = Client(FALLBACK_SPACE, hf_token=HF_TOKEN or None, verbose=False)
     result = client.predict(
         handle_file(str(person_path)),
         handle_file(str(garment_path)),
